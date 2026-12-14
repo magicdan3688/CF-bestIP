@@ -44,6 +44,15 @@ function isIPv6Host(host) {
   return host.includes(':');
 }
 
+// 过滤容易对普通自定义域名返回 403 Forbidden 的 CF 专用/Enterprise 段（如 198.41.x.x、162.158/159.x.x）
+function isBlockedSpecialCfIp(ip) {
+  return (
+    ip.startsWith('198.41.') ||
+    ip.startsWith('162.158.') ||
+    ip.startsWith('162.159.')
+  );
+}
+
 function matchIsp(itemIsp, allowedIsps) {
   if (!allowedIsps || allowedIsps.size === 0 || allowedIsps.has('ALL')) return true;
   const code = String(itemIsp || 'ALL').toUpperCase();
@@ -73,7 +82,7 @@ async function fetchHostMonitLive({ ipv4, ipv6, allowedIsps }) {
       for (const entry of data.info) {
         const ip = String(entry?.ip || '').trim();
         const isp = lineToCode[String(entry?.line || '').toUpperCase()] || 'ALL';
-        if (!ip || !matchIsp(isp, allowedIsps)) continue;
+        if (!ip || isBlockedSpecialCfIp(ip) || !matchIsp(isp, allowedIsps)) continue;
         const colo = entry?.colo && entry.colo !== 'Default' ? String(entry.colo) : 'Live';
         out.push({
           host: ip,
@@ -189,7 +198,7 @@ async function collectEndpoints(params) {
   // 1. 经过 GitHub Actions 真实链路复验与测速的优选 IP（最高优先级）
   if (includeTested && Array.isArray(BEST_DATA.ips)) {
     for (const item of BEST_DATA.ips) {
-      if (!item.ip) continue;
+      if (!item.ip || isBlockedSpecialCfIp(item.ip)) continue;
       if (isIPv6Host(item.ip) && !ipv6) continue;
       if (!isIPv6Host(item.ip) && !ipv4) continue;
       if (!matchIsp(item.isp, allowedIsps)) continue;
