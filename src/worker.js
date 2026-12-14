@@ -555,6 +555,16 @@ function renderHtml(origin) {
     .out-box { margin-top: 16px; display: grid; gap: 10px; }
     .out-row { display: flex; gap: 8px; align-items: center; }
     .out-row input { flex: 1; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+    .import-box {
+      background: rgba(79,140,255,.08);
+      border: 1px dashed rgba(79,140,255,.45);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+    .import-box .tip { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+    .import-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .import-row input { flex: 1; min-width: 240px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
     pre.preview {
       margin: 12px 0 0; padding: 12px; border-radius: 10px; background: #080d1a;
       border: 1px solid var(--border); max-height: 240px; overflow: auto;
@@ -599,6 +609,14 @@ function renderHtml(origin) {
 
     <section class="card">
       <h2>Sub-Store 通用订阅生成器</h2>
+      <div class="import-box">
+        <div class="tip">已有旧订阅链接或单条节点？粘贴下方即可自动识别并回填端口、UUID、协议与各项勾选状态，改完直接生成新链接：</div>
+        <div class="import-row">
+          <input id="importUrl" type="text" placeholder="粘贴已有 /sub?... 订阅链接、旧版 /{UUID}/sub?... 或 vless:// / anytls:// 节点链接" />
+          <button type="button" class="btn-primary" id="btnParse">识别并回填</button>
+          <button type="button" class="btn-ghost" id="btnClearImport">清空</button>
+        </div>
+      </div>
       <div class="grid">
         <label class="field">节点域名 / SNI（必填）
           <input id="host" type="text" placeholder="example.yourdomain.com" />
@@ -783,6 +801,157 @@ function renderHtml(origin) {
 
       return ORIGIN + '/sub?' + q.toString();
     }
+
+    function toBoolFlag(v, fallback) {
+      if (v === null || v === undefined || v === '') return fallback;
+      const s = String(v).toLowerCase();
+      return s === '1' || s === 'true' || s === 'yes' || s === 'on';
+    }
+
+    function setSelectIfValid(el, val) {
+      if (!el || !val) return;
+      const exists = Array.from(el.options).some((o) => o.value === val);
+      if (exists) el.value = val;
+    }
+
+    function parseAndFillLink(rawInput) {
+      const text = String(rawInput || '').trim();
+      if (!text) { showToast('请先粘贴订阅链接或节点链接'); return false; }
+
+      try {
+        // 1. 兼容单条节点 URI: vless://... 或 anytls://...
+        if (/^(vless|anytls):\\/\\//i.test(text)) {
+          const u = new URL(text);
+          const scheme = u.protocol.replace(':', '').toLowerCase();
+          const q = u.searchParams;
+          const sni = (q.get('sni') || q.get('host') || u.hostname || '').trim();
+          const port = u.port || '443';
+          const cred = decodeURIComponent(u.username || '');
+          if (sni) $('host').value = sni;
+          $('port').value = port;
+          setSelectIfValid($('fp'), q.get('fp'));
+
+          const detectedProtos = [];
+          if (scheme === 'vless') {
+            if (cred) $('uuid').value = cred;
+            const netType = (q.get('type') || 'ws').toLowerCase();
+            if (netType === 'xhttp' || netType === 'splithttp') {
+              detectedProtos.push('vless-xhttp');
+              if (q.get('path')) $('xhttpPath').value = q.get('path');
+              setSelectIfValid($('xhttpMode'), q.get('mode'));
+            } else if (netType === 'grpc') {
+              detectedProtos.push('vless-grpc');
+              if (q.get('serviceName')) $('grpcService').value = q.get('serviceName');
+            } else {
+              detectedProtos.push('vless-ws');
+              if (q.get('path')) $('wsPath').value = q.get('path');
+            }
+          } else if (scheme === 'anytls') {
+            if (cred) $('password').value = cred;
+            detectedProtos.push('anytls');
+          }
+
+          if (detectedProtos.length) {
+            document.querySelectorAll('.proto').forEach((el) => {
+              el.checked = detectedProtos.includes(el.value);
+            });
+          }
+
+          const newUrl = buildSubUrl('base64');
+          if (newUrl) $('subUrl').value = newUrl;
+          showToast('已从单条节点识别并回填：' + detectedProtos.join(', '));
+          return true;
+        }
+
+        // 2. 解析 HTTP(S) 订阅链接（兼容本工具 /sub?... 与旧版 yx-auto /{UUID}/sub?...）
+        const normalized = /^https?:\\/\\//i.test(text)
+          ? text
+          : text.startsWith('/') ? ORIGIN + text : ORIGIN + '/sub?' + text.replace(/^\\?/, '');
+        const u = new URL(normalized);
+        const q = u.searchParams;
+
+        // 从路径提取旧版 /{UUID}/sub 中的 UUID
+        const pathUuidMatch = u.pathname.match(/^\\/([0-9a-fA-F-]{36})\\/sub$/);
+        const uuid = (q.get('uuid') || (pathUuidMatch ? pathUuidMatch[1] : '')).trim();
+        const host = (q.get('host') || q.get('domain') || '').trim();
+        const password = (q.get('password') || q.get('pwd') || '').trim();
+
+        if (host) $('host').value = host;
+        if (uuid) $('uuid').value = uuid;
+        $('password').value = password;
+        if (q.get('port')) $('port').value = q.get('port');
+        if (q.get('wsPath') || q.get('path')) $('wsPath').value = q.get('wsPath') || q.get('path');
+        if (q.get('xhttpPath')) $('xhttpPath').value = q.get('xhttpPath');
+        setSelectIfValid($('xhttpMode'), q.get('xhttpMode'));
+        if (q.get('grpcService')) $('grpcService').value = q.get('grpcService');
+        setSelectIfValid($('fp'), q.get('fp'));
+        setSelectIfValid($('isp'), (q.get('isp') || '').toUpperCase());
+        if (q.has('maxDelay')) $('maxDelay').value = q.get('maxDelay');
+        if (q.has('minSpeed')) $('minSpeed').value = q.get('minSpeed');
+        if (q.has('limit')) $('limit').value = q.get('limit');
+        $('prefix').value = q.get('prefix') || '';
+        $('customUrl').value = q.get('customUrl') || q.get('piu') || '';
+
+        // 回填协议勾选
+        if (q.has('protocols')) {
+          const pList = q.get('protocols').toLowerCase().split(',').map((s) => s.trim()).filter(Boolean);
+          document.querySelectorAll('.proto').forEach((el) => {
+            el.checked = pList.includes(el.value);
+          });
+        } else if (pathUuidMatch || q.has('ev')) {
+          document.querySelectorAll('.proto').forEach((el) => {
+            el.checked = el.value === 'vless-ws';
+          });
+        }
+
+        // 回填优选源与 IP 版本勾选
+        if (q.has('tested')) $('tested').checked = toBoolFlag(q.get('tested'), true);
+        if (q.has('domains') || q.has('epd')) $('domains').checked = toBoolFlag(q.get('domains') ?? q.get('epd'), true);
+        if (q.has('live') || q.has('epi')) $('live').checked = toBoolFlag(q.get('live') ?? q.get('epi'), true);
+        if (q.has('ipv4')) $('ipv4').checked = toBoolFlag(q.get('ipv4'), true);
+        if (q.has('ipv6')) $('ipv6').checked = toBoolFlag(q.get('ipv6'), false);
+
+        // 兼容旧版 yx-auto 运营商三选开关
+        if (!q.has('isp') && (q.has('ispMobile') || q.has('ispUnicom') || q.has('ispTelecom'))) {
+          const cm = toBoolFlag(q.get('ispMobile'), true);
+          const cu = toBoolFlag(q.get('ispUnicom'), true);
+          const ct = toBoolFlag(q.get('ispTelecom'), true);
+          if (cm && !cu && !ct) $('isp').value = 'CM';
+          else if (!cm && cu && !ct) $('isp').value = 'CU';
+          else if (!cm && !cu && ct) $('isp').value = 'CT';
+          else $('isp').value = 'ALL';
+        }
+
+        const newUrl = buildSubUrl('base64');
+        if (newUrl) $('subUrl').value = newUrl;
+        showToast('已识别订阅链接并回填全部参数，修改后会自动更新新链接');
+        return true;
+      } catch (err) {
+        showToast('无法解析该链接，请检查格式是否正确');
+        return false;
+      }
+    }
+
+    $('btnParse').addEventListener('click', () => parseAndFillLink($('importUrl').value));
+    $('importUrl').addEventListener('paste', (e) => {
+      const pasted = (e.clipboardData || window.clipboardData)?.getData('text');
+      if (pasted) {
+        setTimeout(() => parseAndFillLink(pasted), 0);
+      }
+    });
+    $('btnClearImport').addEventListener('click', () => {
+      $('importUrl').value = '';
+    });
+
+    // 参数变更时，若已生成过链接则自动实时刷新新链接
+    document.querySelectorAll('section.card input:not(#importUrl):not(#subUrl), section.card select').forEach((el) => {
+      el.addEventListener('change', () => {
+        if ($('subUrl').value) {
+          const updated = buildSubUrl('base64');
+          if (updated) $('subUrl').value = updated;
+        }
+      });
+    });
 
     $('btnGen').addEventListener('click', () => {
       const url = buildSubUrl('base64');
