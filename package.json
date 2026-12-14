@@ -1,0 +1,14 @@
+{
+  "name": "cf-bestip",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare 优选 IP 自动测速、链路复验与 Sub-Store 通用订阅生成 Worker",
+  "scripts": {
+    "update": "node scripts/update-best-ip.mjs",
+    "check": "node --check src/worker.js && node --check src/best-data.js && node --check scripts/update-best-ip.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

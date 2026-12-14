@@ -1,0 +1,57 @@
+name: Auto Update Best Cloudflare IPs
+
+on:
+  schedule:
+    # 每天 UTC 02:00 和 14:00（北京时间 10:00 和 22:00）自动执行链路复验与测速筛选
+    - cron: '0 2,14 * * *'
+  workflow_dispatch:
+    inputs:
+      max_delay:
+        description: '最大延迟阈值 (ms)'
+        required: false
+        default: '300'
+      min_speed:
+        description: '最低下载速度阈值 (MB/s，0 表示不限)'
+        required: false
+        default: '1'
+      top_n:
+        description: '保留优选 IP 数量上限'
+        required: false
+        default: '30'
+
+permissions:
+  contents: write
+
+jobs:
+  update-best-ip:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run IP verification & speed test
+        env:
+          MAX_DELAY_MS: ${{ github.event.inputs.max_delay || '300' }}
+          MIN_SPEED_MBPS: ${{ github.event.inputs.min_speed || '1' }}
+          TOP_N: ${{ github.event.inputs.top_n || '30' }}
+        run: node scripts/update-best-ip.mjs
+
+      - name: Validate Worker & data syntax
+        run: npm run check
+
+      - name: Commit and push updated best IPs
+        run: |
+          if git diff --quiet data/ src/best-data.js; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/best-ips.json data/best-ips.txt src/best-data.js
+          git commit -m "chore: auto-refresh verified & speed-tested Cloudflare best IPs"
+          git push origin main
