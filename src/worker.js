@@ -749,7 +749,7 @@ function renderHtml(origin) {
       </div>
       <div class="grid">
         <label class="field">优选域名 / SNI（必填）
-          <input id="host" type="text" placeholder="如 cf-xxx.3688688.xyz" />
+          <input id="host" type="text" placeholder="如 cf.example.com" />
           <span class="hint">填写在 Cloudflare 开启橙色云朵的域名</span>
         </label>
         <label class="field" data-for="vless">VLESS UUID
@@ -812,7 +812,7 @@ function renderHtml(origin) {
           <span class="hint">精简数量更利于客户端快速测速切换</span>
         </label>
         <label class="field">节点名称前缀（可选）
-          <input id="prefix" type="text" placeholder="如 Mac1 或 USJ" />
+          <input id="prefix" type="text" placeholder="如 HK 或 US" />
           <span class="hint">方便在客户端里区分不同后端机器</span>
         </label>
         <label class="field">汇总流量来源链接（可选）
