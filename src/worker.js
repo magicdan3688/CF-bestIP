@@ -290,7 +290,7 @@ function buildNodeUri(protocol, ep, cfg, index) {
 
   if (protocol === 'vless-ws') {
     const q = new URLSearchParams({
-      encryption: 'none',
+      encryption: cfg.encryption || 'none',
       security: 'tls',
       sni: cfg.sni,
       fp: cfg.fp,
@@ -305,7 +305,7 @@ function buildNodeUri(protocol, ep, cfg, index) {
 
   if (protocol === 'vless-xhttp') {
     const q = new URLSearchParams({
-      encryption: 'none',
+      encryption: cfg.encryption || 'none',
       security: 'tls',
       sni: cfg.sni,
       fp: cfg.fp,
@@ -314,6 +314,7 @@ function buildNodeUri(protocol, ep, cfg, index) {
       path: cfg.xhttpPath,
       mode: cfg.xhttpMode,
     });
+    if (cfg.extra) q.set('extra', cfg.extra);
     if (cfg.alpn) q.set('alpn', cfg.alpn);
     if (cfg.insecure) q.set('allowInsecure', '1');
     return `vless://${encodeURIComponent(cfg.uuid)}@${addr}:${port}?${q.toString()}#${encodedName}`;
@@ -321,7 +322,7 @@ function buildNodeUri(protocol, ep, cfg, index) {
 
   if (protocol === 'vless-grpc') {
     const q = new URLSearchParams({
-      encryption: 'none',
+      encryption: cfg.encryption || 'none',
       security: 'tls',
       sni: cfg.sni,
       fp: cfg.fp,
@@ -357,6 +358,8 @@ async function handleSubRequest(request, url) {
   const port = parseNumber(params.get('port'), 443, 1, 65535);
   const fp = (params.get('fp') || 'chrome').trim();
   const alpn = (params.get('alpn') || '').trim();
+  const encryption = (params.get('encryption') || 'none').trim();
+  const extra = (params.get('extra') || '').trim();
   const insecure = parseBool(params.get('insecure'), false);
   const wsPath = (params.get('wsPath') || params.get('path') || '/?ed=2560').trim();
   const xhttpPath = (params.get('xhttpPath') || '/xhttp').trim();
@@ -416,6 +419,8 @@ async function handleSubRequest(request, url) {
     port,
     fp,
     alpn,
+    encryption,
+    extra,
     insecure,
     wsPath,
     xhttpPath,
@@ -655,6 +660,15 @@ function renderHtml(origin) {
         <label class="field">gRPC ServiceName
           <input id="grpcService" type="text" value="grpc" />
         </label>
+        <label class="field">VLESS Encryption（默认 none）
+          <input id="encryption" type="text" value="none" placeholder="none 或 mlkem768x25519plus..." />
+        </label>
+        <label class="field">XHTTP Extra JSON（可选）
+          <input id="extra" type="text" placeholder='{"mode":"auto","xPaddingBytes":"100-1000"}' />
+        </label>
+        <label class="field">ALPN（可选）
+          <input id="alpn" type="text" placeholder="如 h2,http/1.1" />
+        </label>
         <label class="field">TLS 指纹 (fp)
           <select id="fp">
             <option value="chrome" selected>chrome</option>
@@ -780,8 +794,14 @@ function renderHtml(origin) {
       if (protos.includes('vless-xhttp')) {
         q.set('xhttpPath', $('xhttpPath').value.trim() || '/xhttp');
         q.set('xhttpMode', $('xhttpMode').value);
+        const extra = $('extra').value.trim();
+        if (extra) q.set('extra', extra);
       }
       if (protos.includes('vless-grpc')) q.set('grpcService', $('grpcService').value.trim() || 'grpc');
+      const encryption = $('encryption').value.trim();
+      if (encryption && encryption !== 'none') q.set('encryption', encryption);
+      const alpn = $('alpn').value.trim();
+      if (alpn) q.set('alpn', alpn);
       q.set('fp', $('fp').value);
       q.set('isp', $('isp').value);
       q.set('maxDelay', $('maxDelay').value || '350');
@@ -804,6 +824,7 @@ function renderHtml(origin) {
           host, uuid, password, port: $('port').value,
           wsPath: $('wsPath').value, xhttpPath: $('xhttpPath').value,
           xhttpMode: $('xhttpMode').value, grpcService: $('grpcService').value,
+          encryption: $('encryption').value, extra: $('extra').value, alpn: $('alpn').value,
           fp: $('fp').value, prefix, customUrl, protos,
         }));
       } catch {}
@@ -834,11 +855,16 @@ function renderHtml(origin) {
           const scheme = u.protocol.replace(':', '').toLowerCase();
           const q = u.searchParams;
           const sni = (q.get('sni') || q.get('host') || u.hostname || '').trim();
-          const port = u.port || '443';
+          const cfHttpsPorts = new Set(['443', '2053', '2083', '2087', '2096', '8443']);
+          const rawPort = u.port || '443';
+          const port = cfHttpsPorts.has(rawPort) ? rawPort : '443';
           const cred = decodeURIComponent(u.username || '');
           if (sni) $('host').value = sni;
           $('port').value = port;
           setSelectIfValid($('fp'), q.get('fp'));
+          $('alpn').value = q.get('alpn') || '';
+          $('encryption').value = q.get('encryption') || 'none';
+          $('extra').value = q.get('extra') || '';
 
           const detectedProtos = [];
           if (scheme === 'vless') {
@@ -868,7 +894,8 @@ function renderHtml(origin) {
 
           const newUrl = buildSubUrl('base64');
           if (newUrl) $('subUrl').value = newUrl;
-          showToast('已从单条节点识别并回填：' + detectedProtos.join(', '));
+          const portHint = rawPort !== port ? '（原回源端口 ' + rawPort + ' 已自动转为 CF 端口 443）' : '';
+          showToast('已从单条节点识别并回填：' + detectedProtos.join(', ') + portHint);
           return true;
         }
 
@@ -893,6 +920,9 @@ function renderHtml(origin) {
         if (q.get('xhttpPath')) $('xhttpPath').value = q.get('xhttpPath');
         setSelectIfValid($('xhttpMode'), q.get('xhttpMode'));
         if (q.get('grpcService')) $('grpcService').value = q.get('grpcService');
+        $('encryption').value = q.get('encryption') || 'none';
+        $('extra').value = q.get('extra') || '';
+        $('alpn').value = q.get('alpn') || '';
         setSelectIfValid($('fp'), q.get('fp'));
         setSelectIfValid($('isp'), (q.get('isp') || '').toUpperCase());
         if (q.has('maxDelay')) $('maxDelay').value = q.get('maxDelay');
@@ -1006,7 +1036,7 @@ function renderHtml(origin) {
     try {
       const saved = JSON.parse(localStorage.getItem('cf_bestip_cfg') || 'null');
       if (saved) {
-        ['host', 'uuid', 'password', 'port', 'wsPath', 'xhttpPath', 'xhttpMode', 'grpcService', 'fp', 'prefix', 'customUrl'].forEach((k) => {
+        ['host', 'uuid', 'password', 'port', 'wsPath', 'xhttpPath', 'xhttpMode', 'grpcService', 'encryption', 'extra', 'alpn', 'fp', 'prefix', 'customUrl'].forEach((k) => {
           if (saved[k] !== undefined && $(k)) $(k).value = saved[k];
         });
         if (Array.isArray(saved.protos)) {
