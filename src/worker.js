@@ -348,6 +348,46 @@ function buildNodeUri(protocol, ep, cfg, index) {
   return '';
 }
 
+// 从上游面板（如 s-ui / 3x-ui）订阅链接轻量抓取 Subscription-Userinfo 汇总流量响应头
+async function fetchSubscriptionUserinfo(rawUrl) {
+  if (!rawUrl) return '';
+  let targetUrl = '';
+  try {
+    const encoded = encodeURI(String(rawUrl).trim());
+    const u = new URL(encoded);
+    if (u.protocol !== 'http:' && u.protocol !== 'https:') return '';
+    targetUrl = u.toString();
+  } catch {
+    return '';
+  }
+
+  const tryFetch = async (method) => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 4000);
+    try {
+      const res = await fetch(targetUrl, {
+        method,
+        signal: controller.signal,
+        headers: { 'User-Agent': 'clash-verge/v2.0.0' },
+        redirect: 'follow',
+      });
+      const info = res.headers.get('subscription-userinfo') || '';
+      if (res.body && typeof res.body.cancel === 'function') {
+        res.body.cancel().catch(() => {});
+      }
+      return info.trim();
+    } catch {
+      return '';
+    } finally {
+      clearTimeout(timer);
+    }
+  };
+
+  const headInfo = await tryFetch('HEAD');
+  if (headInfo) return headInfo;
+  return await tryFetch('GET');
+}
+
 async function handleSubRequest(request, url) {
   const params = url.searchParams;
   const host = (params.get('host') || params.get('domain') || '').trim();
@@ -366,6 +406,7 @@ async function handleSubRequest(request, url) {
   const xhttpMode = (params.get('xhttpMode') || 'auto').trim();
   const grpcService = (params.get('grpcService') || 'grpc').trim();
   const prefix = (params.get('prefix') || '').trim();
+  const userinfoUrl = (params.get('userinfoUrl') || '').trim();
   const format = (params.get('format') || 'base64').toLowerCase();
 
   const protocolsRaw = (params.get('protocols') || 'vless-ws').toLowerCase();
@@ -403,7 +444,10 @@ async function handleSubRequest(request, url) {
     });
   }
 
-  const endpoints = await collectEndpoints(params);
+  const [endpoints, userinfo] = await Promise.all([
+    collectEndpoints(params),
+    fetchSubscriptionUserinfo(userinfoUrl),
+  ]);
   if (endpoints.length === 0) {
     return new Response('No endpoints matched your filter criteria.', {
       status: 404,
@@ -440,16 +484,22 @@ async function handleSubRequest(request, url) {
   const plainText = uris.join('\n');
   const body = format === 'raw' || format === 'text' ? plainText : toBase64Utf8(plainText);
 
+  const headers = {
+    'Content-Type': 'text/plain; charset=utf-8',
+    'Cache-Control': 'no-store, max-age=0',
+    'Profile-Update-Interval': '6',
+    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Expose-Headers': 'Subscription-Userinfo, Profile-Update-Interval, X-CF-BestIP-Count, X-CF-BestIP-Updated',
+    'X-CF-BestIP-Count': String(uris.length),
+    'X-CF-BestIP-Updated': BEST_DATA.updatedAt || '',
+  };
+  if (userinfo) {
+    headers['Subscription-Userinfo'] = userinfo;
+  }
+
   return new Response(body, {
     status: 200,
-    headers: {
-      'Content-Type': 'text/plain; charset=utf-8',
-      'Cache-Control': 'no-store, max-age=0',
-      'Profile-Update-Interval': '6',
-      'Access-Control-Allow-Origin': '*',
-      'X-CF-BestIP-Count': String(uris.length),
-      'X-CF-BestIP-Updated': BEST_DATA.updatedAt || '',
-    },
+    headers,
   });
 }
 
@@ -765,6 +815,10 @@ function renderHtml(origin) {
           <input id="prefix" type="text" placeholder="如 Mac1 或 USJ" />
           <span class="hint">方便在客户端里区分不同后端机器</span>
         </label>
+        <label class="field">汇总流量来源链接（可选）
+          <input id="userinfoUrl" type="text" placeholder="粘贴 s-ui / 3x-ui 订阅地址" />
+          <span class="hint">自动透传该机器的实时汇总流量到 Sub-Store 与客户端（支持中文和空格）</span>
+        </label>
       </div>
       <div class="checks">
         <strong>优选源：</strong>
@@ -960,6 +1014,8 @@ function renderHtml(origin) {
       q.set('ipv6', $('ipv6').checked ? '1' : '0');
       const prefix = $('prefix').value.trim();
       if (prefix) q.set('prefix', prefix);
+      const userinfoUrl = $('userinfoUrl').value.trim();
+      if (userinfoUrl) q.set('userinfoUrl', userinfoUrl);
       const customUrl = $('customUrl').value.trim();
       if (customUrl) q.set('customUrl', customUrl);
       if (format !== 'base64') q.set('format', format);
@@ -972,7 +1028,7 @@ function renderHtml(origin) {
           encryption: $('encryption').value, extra: $('extra').value, alpn: $('alpn').value,
           fp: $('fp').value, isp: $('isp').value, limit: limitVal,
           maxDelay: $('maxDelay').value, minSpeed: $('minSpeed').value,
-          prefix, customUrl, protos,
+          prefix, userinfoUrl, customUrl, protos,
         }));
       } catch {}
 
@@ -1091,6 +1147,7 @@ function renderHtml(origin) {
           clampLimit();
         }
         $('prefix').value = q.get('prefix') || '';
+        $('userinfoUrl').value = q.get('userinfoUrl') || '';
         $('customUrl').value = q.get('customUrl') || q.get('piu') || '';
 
         if (q.has('protocols')) {
@@ -1211,7 +1268,7 @@ function renderHtml(origin) {
     try {
       const saved = JSON.parse(localStorage.getItem('cf_bestip_cfg') || 'null');
       if (saved) {
-        ['host', 'uuid', 'password', 'port', 'wsPath', 'xhttpPath', 'xhttpMode', 'grpcService', 'encryption', 'extra', 'alpn', 'fp', 'isp', 'limit', 'maxDelay', 'minSpeed', 'prefix', 'customUrl'].forEach((k) => {
+        ['host', 'uuid', 'password', 'port', 'wsPath', 'xhttpPath', 'xhttpMode', 'grpcService', 'encryption', 'extra', 'alpn', 'fp', 'isp', 'limit', 'maxDelay', 'minSpeed', 'prefix', 'userinfoUrl', 'customUrl'].forEach((k) => {
           if (saved[k] !== undefined && $(k)) $(k).value = saved[k];
         });
         clampLimit();
