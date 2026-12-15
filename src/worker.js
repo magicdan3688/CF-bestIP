@@ -723,7 +723,7 @@ function renderHtml(origin) {
       <div class="import-row">
         <input id="importUrl" type="text" placeholder="直接粘贴原始节点链接或旧订阅链接，松手自动识别回填..." />
         <button type="button" class="btn-primary" id="btnParse">识别并回填</button>
-        <button type="button" class="btn-ghost" id="btnClearImport">清空</button>
+        <button type="button" class="btn-ghost" id="btnClearImport">清空并重置</button>
       </div>
       <div class="parse-status" id="parseStatus"></div>
     </section>
@@ -1197,10 +1197,51 @@ function renderHtml(origin) {
         setTimeout(() => parseAndFillLink(pasted), 0);
       }
     });
-    $('btnClearImport').addEventListener('click', () => {
+    function resetAllConfig() {
       $('importUrl').value = '';
       showParseStatus('');
-    });
+      const defaults = {
+        host: '',
+        uuid: '',
+        password: '',
+        port: '443',
+        wsPath: '/?ed=2560',
+        xhttpPath: '/xhttp',
+        xhttpMode: 'auto',
+        grpcService: 'grpc',
+        encryption: 'none',
+        extra: '',
+        alpn: '',
+        fp: 'chrome',
+        isp: 'ALL',
+        maxDelay: '350',
+        minSpeed: '0',
+        limit: '10',
+        prefix: '',
+        userinfoUrl: '',
+        customUrl: '',
+      };
+      Object.entries(defaults).forEach(([id, val]) => {
+        if ($(id)) $(id).value = val;
+      });
+      document.querySelectorAll('.proto').forEach((el) => {
+        el.checked = el.value === 'vless-ws';
+      });
+      $('tested').checked = true;
+      $('domains').checked = true;
+      $('live').checked = true;
+      $('ipv4').checked = true;
+      $('ipv6').checked = false;
+      $('subUrl').value = '';
+      $('previewBox').style.display = 'none';
+      $('previewBox').textContent = '';
+      if ($('advDetails')) $('advDetails').open = false;
+      try { localStorage.removeItem('cf_bestip_cfg'); } catch {}
+      syncFieldStates();
+      showToast('已清空并恢复默认配置');
+    }
+
+    $('btnClearImport').addEventListener('click', resetAllConfig);
 
     // 协议勾选变化时立刻联动锁定/解锁输入框，并自动刷新链接
     document.querySelectorAll('.proto').forEach((el) => {
