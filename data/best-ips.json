@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T07:49:18.501Z",
+  "updatedAt": "2026-12-20T18:13:42.833Z",
   "speedSource": "speed.cloudflare.com",
   "thresholds": {
     "maxDelayMs": 300,
@@ -8,400 +8,400 @@
   },
   "stats": {
     "candidatesTotal": 81,
-    "verifiedCount": 53,
+    "verifiedCount": 60,
     "selectedIpCount": 30,
     "selectedDomainCount": 11
   },
   "domains": [
     {
+      "name": "联通优选域名",
+      "domain": "cu.090227.xyz",
+      "isp": "CU",
+      "resolvedIp": "104.21.32.1",
+      "colo": "SJC",
+      "latencyMs": 12
+    },
+    {
+      "name": "三网优选-877771",
+      "domain": "cf.877771.xyz",
+      "isp": "ALL",
+      "resolvedIp": "172.67.152.183",
+      "colo": "SJC",
+      "latencyMs": 14
+    },
+    {
       "name": "三网优选-182682",
       "domain": "cloudflare.182682.xyz",
       "isp": "ALL",
-      "resolvedIp": "172.64.155.4",
-      "colo": "LAX",
-      "latencyMs": 33
+      "resolvedIp": "172.64.155.119",
+      "colo": "SJC",
+      "latencyMs": 14
+    },
+    {
+      "name": "移动优选域名",
+      "domain": "cmcc.090227.xyz",
+      "isp": "CM",
+      "resolvedIp": "104.21.80.43",
+      "colo": "SJC",
+      "latencyMs": 16
     },
     {
       "name": "三网优选-0sm",
       "domain": "cf.0sm.com",
       "isp": "ALL",
       "resolvedIp": "172.67.187.145",
-      "colo": "LAX",
-      "latencyMs": 33
-    },
-    {
-      "name": "三网优选-877774",
-      "domain": "cf.877774.xyz",
-      "isp": "ALL",
-      "resolvedIp": "104.18.41.190",
-      "colo": "LAX",
-      "latencyMs": 34
-    },
-    {
-      "name": "三网优选-mofashi",
-      "domain": "cloudflare-ip.mofashi.ltd",
-      "isp": "ALL",
-      "resolvedIp": "104.21.24.249",
-      "colo": "LAX",
-      "latencyMs": 34
-    },
-    {
-      "name": "联通优选域名",
-      "domain": "cu.090227.xyz",
-      "isp": "CU",
-      "resolvedIp": "104.21.16.1",
-      "colo": "LAX",
-      "latencyMs": 35
-    },
-    {
-      "name": "三网优选-877771",
-      "domain": "cf.877771.xyz",
-      "isp": "ALL",
-      "resolvedIp": "104.21.80.180",
-      "colo": "LAX",
-      "latencyMs": 35
-    },
-    {
-      "name": "三网优选-1323123",
-      "domain": "cfip.1323123.xyz",
-      "isp": "ALL",
-      "resolvedIp": "104.16.133.220",
-      "colo": "LAX",
-      "latencyMs": 35
+      "colo": "SJC",
+      "latencyMs": 17
     },
     {
       "name": "三网优选-icook",
       "domain": "icook.hk",
       "isp": "ALL",
-      "resolvedIp": "104.21.90.210",
-      "colo": "LAX",
-      "latencyMs": 35
-    },
-    {
-      "name": "移动优选域名",
-      "domain": "cmcc.090227.xyz",
-      "isp": "CM",
-      "resolvedIp": "104.21.83.36",
-      "colo": "LAX",
-      "latencyMs": 36
-    },
-    {
-      "name": "电信优选域名",
-      "domain": "ct.090227.xyz",
-      "isp": "CT",
-      "resolvedIp": "104.18.33.181",
-      "colo": "LAX",
-      "latencyMs": 37
+      "resolvedIp": "172.67.161.104",
+      "colo": "SJC",
+      "latencyMs": 17
     },
     {
       "name": "三网优选-090227",
       "domain": "cf.090227.xyz",
       "isp": "ALL",
       "resolvedIp": "104.21.71.249",
-      "colo": "LAX",
-      "latencyMs": 39
+      "colo": "SJC",
+      "latencyMs": 19
+    },
+    {
+      "name": "三网优选-877774",
+      "domain": "cf.877774.xyz",
+      "isp": "ALL",
+      "resolvedIp": "172.64.146.66",
+      "colo": "SJC",
+      "latencyMs": 20
+    },
+    {
+      "name": "三网优选-1323123",
+      "domain": "cfip.1323123.xyz",
+      "isp": "ALL",
+      "resolvedIp": "104.16.133.220",
+      "colo": "SJC",
+      "latencyMs": 20
+    },
+    {
+      "name": "三网优选-mofashi",
+      "domain": "cloudflare-ip.mofashi.ltd",
+      "isp": "ALL",
+      "resolvedIp": "104.21.24.249",
+      "colo": "SJC",
+      "latencyMs": 24
+    },
+    {
+      "name": "电信优选域名",
+      "domain": "ct.090227.xyz",
+      "isp": "CT",
+      "resolvedIp": "172.64.154.75",
+      "colo": "SJC",
+      "latencyMs": 29
     }
   ],
   "ips": [
     {
-      "ip": "104.19.152.69",
+      "ip": "188.114.97.194",
       "port": 443,
       "isp": "ALL",
       "source": "OfficialCIDR",
-      "colo": "LAX",
-      "latencyMs": 62,
+      "colo": "SJC",
+      "latencyMs": 14,
       "lossRate": 0,
-      "speedMbps": 72.02
+      "speedMbps": 76.29
     },
     {
-      "ip": "104.21.80.193",
+      "ip": "172.67.216.149",
       "port": 443,
       "isp": "ALL",
       "source": "OfficialCIDR",
-      "colo": "LAX",
-      "latencyMs": 66,
+      "colo": "SJC",
+      "latencyMs": 16,
       "lossRate": 0,
-      "speedMbps": 72
+      "speedMbps": 76.29
     },
     {
-      "ip": "104.18.41.190",
-      "port": 443,
-      "isp": "ALL",
-      "source": "Domain:cf.877774.xyz",
-      "colo": "LAX",
-      "latencyMs": 62,
-      "lossRate": 0,
-      "speedMbps": 71.23
-    },
-    {
-      "ip": "104.24.170.144",
+      "ip": "172.67.156.173",
       "port": 443,
       "isp": "ALL",
       "source": "OfficialCIDR",
-      "colo": "LAX",
-      "latencyMs": 39,
+      "colo": "SJC",
+      "latencyMs": 16,
       "lossRate": 0,
-      "speedMbps": 70.77
+      "speedMbps": 76.29
     },
     {
-      "ip": "104.17.208.170",
-      "port": 443,
-      "isp": "CT",
-      "source": "HostMonit",
-      "colo": "LAX",
-      "latencyMs": 67,
-      "lossRate": 0,
-      "speedMbps": 71.18
-    },
-    {
-      "ip": "104.21.13.182",
+      "ip": "172.64.188.224",
       "port": 443,
       "isp": "ALL",
       "source": "OfficialCIDR",
-      "colo": "LAX",
-      "latencyMs": 61,
+      "colo": "SJC",
+      "latencyMs": 17,
       "lossRate": 0,
-      "speedMbps": 70.33
+      "speedMbps": 76.29
     },
     {
-      "ip": "188.114.97.155",
+      "ip": "172.67.220.85",
       "port": 443,
       "isp": "ALL",
       "source": "OfficialCIDR",
-      "colo": "LAX",
-      "latencyMs": 37,
+      "colo": "SJC",
+      "latencyMs": 17,
       "lossRate": 0,
-      "speedMbps": 69.84
+      "speedMbps": 76.29
     },
     {
-      "ip": "104.16.113.190",
+      "ip": "188.114.99.165",
       "port": 443,
       "isp": "ALL",
       "source": "OfficialCIDR",
-      "colo": "LAX",
-      "latencyMs": 65,
+      "colo": "SJC",
+      "latencyMs": 17,
       "lossRate": 0,
-      "speedMbps": 69.91
+      "speedMbps": 76.29
     },
     {
-      "ip": "104.18.53.136",
+      "ip": "188.114.98.140",
       "port": 443,
       "isp": "ALL",
       "source": "OfficialCIDR",
-      "colo": "LAX",
-      "latencyMs": 58,
+      "colo": "SJC",
+      "latencyMs": 17,
       "lossRate": 0,
-      "speedMbps": 69.72
+      "speedMbps": 76.29
     },
     {
-      "ip": "104.18.98.147",
+      "ip": "172.64.66.159",
       "port": 443,
       "isp": "ALL",
       "source": "OfficialCIDR",
-      "colo": "LAX",
-      "latencyMs": 63,
+      "colo": "SJC",
+      "latencyMs": 18,
       "lossRate": 0,
-      "speedMbps": 68.85
+      "speedMbps": 76.29
     },
     {
-      "ip": "104.18.88.153",
-      "port": 443,
-      "isp": "CT",
-      "source": "HostMonit",
-      "colo": "LAX",
-      "latencyMs": 64,
-      "lossRate": 0,
-      "speedMbps": 68.85
-    },
-    {
-      "ip": "104.21.18.109",
+      "ip": "172.67.123.26",
       "port": 443,
       "isp": "ALL",
       "source": "OfficialCIDR",
-      "colo": "LAX",
-      "latencyMs": 60,
+      "colo": "SJC",
+      "latencyMs": 18,
       "lossRate": 0,
-      "speedMbps": 68.73
+      "speedMbps": 76.29
     },
     {
-      "ip": "104.17.9.155",
+      "ip": "172.66.168.72",
       "port": 443,
       "isp": "ALL",
       "source": "OfficialCIDR",
-      "colo": "LAX",
-      "latencyMs": 66,
+      "colo": "SJC",
+      "latencyMs": 21,
       "lossRate": 0,
-      "speedMbps": 68.28
+      "speedMbps": 76.29
     },
     {
-      "ip": "104.19.126.68",
+      "ip": "104.27.111.65",
       "port": 443,
       "isp": "ALL",
       "source": "OfficialCIDR",
-      "colo": "LAX",
-      "latencyMs": 67,
+      "colo": "SJC",
+      "latencyMs": 25,
       "lossRate": 0,
-      "speedMbps": 68.17
+      "speedMbps": 76.29
     },
     {
-      "ip": "172.64.155.4",
-      "port": 443,
-      "isp": "ALL",
-      "source": "Domain:cloudflare.182682.xyz",
-      "colo": "LAX",
-      "latencyMs": 69,
-      "lossRate": 0,
-      "speedMbps": 68.04
-    },
-    {
-      "ip": "104.17.98.5",
+      "ip": "104.27.34.249",
       "port": 443,
       "isp": "ALL",
       "source": "OfficialCIDR",
-      "colo": "LAX",
-      "latencyMs": 62,
+      "colo": "SJC",
+      "latencyMs": 27,
       "lossRate": 0,
-      "speedMbps": 67.74
+      "speedMbps": 76.29
     },
     {
-      "ip": "172.67.149.195",
+      "ip": "172.66.144.6",
       "port": 443,
       "isp": "ALL",
       "source": "OfficialCIDR",
-      "colo": "LAX",
-      "latencyMs": 37,
+      "colo": "SJC",
+      "latencyMs": 29,
       "lossRate": 0,
-      "speedMbps": 67.25
+      "speedMbps": 76.29
     },
     {
-      "ip": "104.17.199.205",
+      "ip": "104.24.0.218",
       "port": 443,
       "isp": "ALL",
       "source": "OfficialCIDR",
-      "colo": "LAX",
-      "latencyMs": 59,
+      "colo": "SJC",
+      "latencyMs": 30,
       "lossRate": 0,
-      "speedMbps": 67.48
+      "speedMbps": 76.29
     },
     {
-      "ip": "104.21.71.249",
-      "port": 443,
-      "isp": "ALL",
-      "source": "Domain:cf.090227.xyz",
-      "colo": "LAX",
-      "latencyMs": 67,
-      "lossRate": 0,
-      "speedMbps": 67.58
-    },
-    {
-      "ip": "104.19.230.98",
+      "ip": "104.27.1.9",
       "port": 443,
       "isp": "ALL",
       "source": "OfficialCIDR",
-      "colo": "LAX",
-      "latencyMs": 63,
+      "colo": "SJC",
+      "latencyMs": 33,
       "lossRate": 0,
-      "speedMbps": 67.28
+      "speedMbps": 76.29
     },
     {
-      "ip": "104.17.101.171",
+      "ip": "104.24.174.220",
       "port": 443,
       "isp": "ALL",
       "source": "OfficialCIDR",
-      "colo": "LAX",
-      "latencyMs": 67,
-      "lossRate": 0,
-      "speedMbps": 67.09
-    },
-    {
-      "ip": "172.64.190.146",
-      "port": 443,
-      "isp": "ALL",
-      "source": "OfficialCIDR",
-      "colo": "LAX",
+      "colo": "SJC",
       "latencyMs": 36,
       "lossRate": 0,
-      "speedMbps": 66.52
+      "speedMbps": 76.29
     },
     {
-      "ip": "104.21.80.180",
-      "port": 443,
-      "isp": "ALL",
-      "source": "Domain:cf.877771.xyz",
-      "colo": "LAX",
-      "latencyMs": 62,
-      "lossRate": 0,
-      "speedMbps": 66.69
-    },
-    {
-      "ip": "104.24.162.173",
+      "ip": "104.24.214.199",
       "port": 443,
       "isp": "ALL",
       "source": "OfficialCIDR",
-      "colo": "LAX",
-      "latencyMs": 38,
+      "colo": "SJC",
+      "latencyMs": 37,
       "lossRate": 0,
-      "speedMbps": 65.79
+      "speedMbps": 76.29
     },
     {
-      "ip": "104.21.83.36",
-      "port": 443,
-      "isp": "CM",
-      "source": "Domain:cmcc.090227.xyz",
-      "colo": "LAX",
-      "latencyMs": 69,
-      "lossRate": 0,
-      "speedMbps": 65.98
-    },
-    {
-      "ip": "104.18.218.70",
+      "ip": "104.24.9.223",
       "port": 443,
       "isp": "ALL",
       "source": "OfficialCIDR",
-      "colo": "LAX",
-      "latencyMs": 66,
+      "colo": "SJC",
+      "latencyMs": 42,
       "lossRate": 0,
-      "speedMbps": 65.89
+      "speedMbps": 76.29
     },
     {
-      "ip": "172.67.155.48",
+      "ip": "104.24.198.195",
       "port": 443,
       "isp": "ALL",
       "source": "OfficialCIDR",
-      "colo": "LAX",
-      "latencyMs": 35,
+      "colo": "SJC",
+      "latencyMs": 43,
       "lossRate": 0,
-      "speedMbps": 65.3
+      "speedMbps": 76.29
     },
     {
-      "ip": "104.16.133.220",
-      "port": 443,
-      "isp": "ALL",
-      "source": "Domain:cfip.1323123.xyz",
-      "colo": "LAX",
-      "latencyMs": 67,
-      "lossRate": 0,
-      "speedMbps": 63.99
-    },
-    {
-      "ip": "104.16.127.182",
+      "ip": "104.21.55.20",
       "port": 443,
       "isp": "ALL",
       "source": "OfficialCIDR",
-      "colo": "LAX",
-      "latencyMs": 68,
+      "colo": "SJC",
+      "latencyMs": 48,
       "lossRate": 0,
-      "speedMbps": 63.55
+      "speedMbps": 76.29
     },
     {
-      "ip": "104.21.90.210",
+      "ip": "104.21.32.1",
+      "port": 443,
+      "isp": "CU",
+      "source": "Domain:cu.090227.xyz",
+      "colo": "SJC",
+      "latencyMs": 64,
+      "lossRate": 0,
+      "speedMbps": 76.29
+    },
+    {
+      "ip": "172.67.161.104",
       "port": 443,
       "isp": "ALL",
       "source": "Domain:icook.hk",
-      "colo": "LAX",
-      "latencyMs": 63,
+      "colo": "SJC",
+      "latencyMs": 64,
       "lossRate": 0,
-      "speedMbps": 63.28
+      "speedMbps": 76.29
+    },
+    {
+      "ip": "172.64.154.75",
+      "port": 443,
+      "isp": "CT",
+      "source": "Domain:ct.090227.xyz",
+      "colo": "SJC",
+      "latencyMs": 64,
+      "lossRate": 0,
+      "speedMbps": 76.29
+    },
+    {
+      "ip": "104.18.245.65",
+      "port": 443,
+      "isp": "CT",
+      "source": "HostMonit",
+      "colo": "SJC",
+      "latencyMs": 65,
+      "lossRate": 0,
+      "speedMbps": 76.29
+    },
+    {
+      "ip": "104.19.183.152",
+      "port": 443,
+      "isp": "CT",
+      "source": "HostMonit",
+      "colo": "SJC",
+      "latencyMs": 66,
+      "lossRate": 0,
+      "speedMbps": 76.29
+    },
+    {
+      "ip": "104.19.136.228",
+      "port": 443,
+      "isp": "ALL",
+      "source": "OfficialCIDR",
+      "colo": "SJC",
+      "latencyMs": 68,
+      "lossRate": 0,
+      "speedMbps": 76.29
+    },
+    {
+      "ip": "104.17.165.218",
+      "port": 443,
+      "isp": "ALL",
+      "source": "OfficialCIDR",
+      "colo": "SJC",
+      "latencyMs": 69,
+      "lossRate": 0,
+      "speedMbps": 76.29
+    },
+    {
+      "ip": "104.21.24.100",
+      "port": 443,
+      "isp": "ALL",
+      "source": "OfficialCIDR",
+      "colo": "SJC",
+      "latencyMs": 69,
+      "lossRate": 0,
+      "speedMbps": 76.29
+    },
+    {
+      "ip": "104.18.128.175",
+      "port": 443,
+      "isp": "ALL",
+      "source": "OfficialCIDR",
+      "colo": "SJC",
+      "latencyMs": 70,
+      "lossRate": 0,
+      "speedMbps": 76.29
+    },
+    {
+      "ip": "104.21.48.189",
+      "port": 443,
+      "isp": "ALL",
+      "source": "OfficialCIDR",
+      "colo": "SJC",
+      "latencyMs": 70,
+      "lossRate": 0,
+      "speedMbps": 76.29
     }
   ]
 }
