@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T20:18:15.507Z",
+  "updatedAt": "2026-12-23T08:34:55.460Z",
   "speedSource": "speed.cloudflare.com",
   "thresholds": {
     "maxDelayMs": 300,
@@ -8,398 +8,398 @@
   },
   "stats": {
     "candidatesTotal": 80,
-    "verifiedCount": 52,
+    "verifiedCount": 49,
     "selectedIpCount": 30,
     "selectedDomainCount": 11
   },
   "domains": [
     {
-      "name": "三网优选-0sm",
-      "domain": "cf.0sm.com",
-      "isp": "ALL",
-      "resolvedIp": "104.21.7.133",
-      "colo": "SEA",
-      "latencyMs": 23
-    },
-    {
-      "name": "三网优选-mofashi",
-      "domain": "cloudflare-ip.mofashi.ltd",
-      "isp": "ALL",
-      "resolvedIp": "104.21.24.249",
-      "colo": "SEA",
-      "latencyMs": 24
-    },
-    {
       "name": "联通优选域名",
       "domain": "cu.090227.xyz",
       "isp": "CU",
       "resolvedIp": "104.21.16.1",
-      "colo": "SEA",
+      "colo": "IAD",
       "latencyMs": 25
-    },
-    {
-      "name": "三网优选-877774",
-      "domain": "cf.877774.xyz",
-      "isp": "ALL",
-      "resolvedIp": "104.18.41.190",
-      "colo": "SEA",
-      "latencyMs": 26
-    },
-    {
-      "name": "三网优选-877771",
-      "domain": "cf.877771.xyz",
-      "isp": "ALL",
-      "resolvedIp": "104.21.80.180",
-      "colo": "SEA",
-      "latencyMs": 27
-    },
-    {
-      "name": "电信优选域名",
-      "domain": "ct.090227.xyz",
-      "isp": "CT",
-      "resolvedIp": "172.64.154.75",
-      "colo": "SEA",
-      "latencyMs": 28
-    },
-    {
-      "name": "移动优选域名",
-      "domain": "cmcc.090227.xyz",
-      "isp": "CM",
-      "resolvedIp": "104.21.80.43",
-      "colo": "SEA",
-      "latencyMs": 28
-    },
-    {
-      "name": "三网优选-090227",
-      "domain": "cf.090227.xyz",
-      "isp": "ALL",
-      "resolvedIp": "104.21.71.249",
-      "colo": "SEA",
-      "latencyMs": 29
-    },
-    {
-      "name": "三网优选-icook",
-      "domain": "icook.hk",
-      "isp": "ALL",
-      "resolvedIp": "104.21.90.210",
-      "colo": "SEA",
-      "latencyMs": 30
-    },
-    {
-      "name": "三网优选-182682",
-      "domain": "cloudflare.182682.xyz",
-      "isp": "ALL",
-      "resolvedIp": "172.64.153.37",
-      "colo": "SEA",
-      "latencyMs": 31
     },
     {
       "name": "三网优选-1323123",
       "domain": "cfip.1323123.xyz",
       "isp": "ALL",
       "resolvedIp": "104.16.133.220",
-      "colo": "SEA",
-      "latencyMs": 33
+      "colo": "IAD",
+      "latencyMs": 25
+    },
+    {
+      "name": "电信优选域名",
+      "domain": "ct.090227.xyz",
+      "isp": "CT",
+      "resolvedIp": "172.66.0.4",
+      "colo": "IAD",
+      "latencyMs": 26
+    },
+    {
+      "name": "三网优选-mofashi",
+      "domain": "cloudflare-ip.mofashi.ltd",
+      "isp": "ALL",
+      "resolvedIp": "104.21.24.249",
+      "colo": "IAD",
+      "latencyMs": 26
+    },
+    {
+      "name": "三网优选-877774",
+      "domain": "cf.877774.xyz",
+      "isp": "ALL",
+      "resolvedIp": "104.18.41.190",
+      "colo": "IAD",
+      "latencyMs": 27
+    },
+    {
+      "name": "三网优选-icook",
+      "domain": "icook.hk",
+      "isp": "ALL",
+      "resolvedIp": "172.67.161.104",
+      "colo": "IAD",
+      "latencyMs": 27
+    },
+    {
+      "name": "移动优选域名",
+      "domain": "cmcc.090227.xyz",
+      "isp": "CM",
+      "resolvedIp": "104.21.87.80",
+      "colo": "IAD",
+      "latencyMs": 28
+    },
+    {
+      "name": "三网优选-0sm",
+      "domain": "cf.0sm.com",
+      "isp": "ALL",
+      "resolvedIp": "172.67.187.145",
+      "colo": "IAD",
+      "latencyMs": 28
+    },
+    {
+      "name": "三网优选-090227",
+      "domain": "cf.090227.xyz",
+      "isp": "ALL",
+      "resolvedIp": "172.67.172.155",
+      "colo": "IAD",
+      "latencyMs": 29
+    },
+    {
+      "name": "三网优选-182682",
+      "domain": "cloudflare.182682.xyz",
+      "isp": "ALL",
+      "resolvedIp": "104.25.240.53",
+      "colo": "IAD",
+      "latencyMs": 29
+    },
+    {
+      "name": "三网优选-877771",
+      "domain": "cf.877771.xyz",
+      "isp": "ALL",
+      "resolvedIp": "104.21.80.180",
+      "colo": "IAD",
+      "latencyMs": 30
     }
   ],
   "ips": [
     {
-      "ip": "104.24.247.101",
+      "ip": "172.64.190.11",
       "port": 443,
       "isp": "ALL",
       "source": "OfficialCIDR",
-      "colo": "SEA",
+      "colo": "IAD",
+      "latencyMs": 26,
+      "lossRate": 0,
+      "speedMbps": 76.29
+    },
+    {
+      "ip": "172.67.116.74",
+      "port": 443,
+      "isp": "ALL",
+      "source": "OfficialCIDR",
+      "colo": "IAD",
+      "latencyMs": 27,
+      "lossRate": 0,
+      "speedMbps": 76.29
+    },
+    {
+      "ip": "104.24.196.20",
+      "port": 443,
+      "isp": "ALL",
+      "source": "OfficialCIDR",
+      "colo": "IAD",
       "latencyMs": 28,
       "lossRate": 0,
       "speedMbps": 76.29
     },
     {
-      "ip": "104.27.109.1",
+      "ip": "188.114.98.100",
       "port": 443,
       "isp": "ALL",
       "source": "OfficialCIDR",
-      "colo": "SEA",
+      "colo": "IAD",
       "latencyMs": 28,
       "lossRate": 0,
       "speedMbps": 76.29
     },
     {
-      "ip": "104.27.107.75",
+      "ip": "104.24.62.113",
       "port": 443,
       "isp": "ALL",
       "source": "OfficialCIDR",
-      "colo": "SEA",
-      "latencyMs": 28,
-      "lossRate": 0,
-      "speedMbps": 76.29
-    },
-    {
-      "ip": "172.66.142.209",
-      "port": 443,
-      "isp": "ALL",
-      "source": "OfficialCIDR",
-      "colo": "SEA",
-      "latencyMs": 28,
-      "lossRate": 0,
-      "speedMbps": 76.29
-    },
-    {
-      "ip": "172.67.211.233",
-      "port": 443,
-      "isp": "ALL",
-      "source": "OfficialCIDR",
-      "colo": "SEA",
-      "latencyMs": 28,
-      "lossRate": 0,
-      "speedMbps": 76.29
-    },
-    {
-      "ip": "188.114.99.99",
-      "port": 443,
-      "isp": "ALL",
-      "source": "OfficialCIDR",
-      "colo": "SEA",
-      "latencyMs": 28,
-      "lossRate": 0,
-      "speedMbps": 76.29
-    },
-    {
-      "ip": "104.24.27.182",
-      "port": 443,
-      "isp": "ALL",
-      "source": "OfficialCIDR",
-      "colo": "SEA",
+      "colo": "IAD",
       "latencyMs": 29,
       "lossRate": 0,
       "speedMbps": 76.29
     },
     {
-      "ip": "104.24.185.166",
+      "ip": "172.67.212.186",
       "port": 443,
       "isp": "ALL",
       "source": "OfficialCIDR",
-      "colo": "SEA",
+      "colo": "IAD",
       "latencyMs": 29,
       "lossRate": 0,
       "speedMbps": 76.29
     },
     {
-      "ip": "104.26.3.86",
+      "ip": "172.64.76.188",
       "port": 443,
       "isp": "ALL",
       "source": "OfficialCIDR",
-      "colo": "SEA",
-      "latencyMs": 29,
-      "lossRate": 0,
-      "speedMbps": 76.29
-    },
-    {
-      "ip": "104.24.79.115",
-      "port": 443,
-      "isp": "ALL",
-      "source": "OfficialCIDR",
-      "colo": "SEA",
+      "colo": "IAD",
       "latencyMs": 30,
       "lossRate": 0,
       "speedMbps": 76.29
     },
     {
-      "ip": "104.27.66.210",
+      "ip": "172.67.123.162",
       "port": 443,
       "isp": "ALL",
       "source": "OfficialCIDR",
-      "colo": "SEA",
+      "colo": "IAD",
       "latencyMs": 30,
       "lossRate": 0,
       "speedMbps": 76.29
     },
     {
-      "ip": "172.67.199.171",
+      "ip": "104.24.151.33",
       "port": 443,
       "isp": "ALL",
       "source": "OfficialCIDR",
-      "colo": "SEA",
-      "latencyMs": 30,
-      "lossRate": 0,
-      "speedMbps": 76.29
-    },
-    {
-      "ip": "104.24.61.170",
-      "port": 443,
-      "isp": "ALL",
-      "source": "OfficialCIDR",
-      "colo": "SEA",
+      "colo": "IAD",
       "latencyMs": 31,
       "lossRate": 0,
       "speedMbps": 76.29
     },
     {
-      "ip": "172.67.251.126",
+      "ip": "172.64.69.23",
       "port": 443,
       "isp": "ALL",
       "source": "OfficialCIDR",
-      "colo": "SEA",
-      "latencyMs": 32,
+      "colo": "IAD",
+      "latencyMs": 31,
       "lossRate": 0,
       "speedMbps": 76.29
     },
     {
-      "ip": "104.27.75.79",
+      "ip": "104.24.189.249",
       "port": 443,
       "isp": "ALL",
       "source": "OfficialCIDR",
-      "colo": "SEA",
-      "latencyMs": 33,
+      "colo": "IAD",
+      "latencyMs": 34,
       "lossRate": 0,
       "speedMbps": 76.29
     },
     {
-      "ip": "104.19.245.102",
+      "ip": "104.21.15.18",
       "port": 443,
       "isp": "ALL",
       "source": "OfficialCIDR",
-      "colo": "SEA",
-      "latencyMs": 42,
+      "colo": "IAD",
+      "latencyMs": 54,
       "lossRate": 0,
       "speedMbps": 76.29
     },
     {
-      "ip": "104.16.185.215",
+      "ip": "104.17.165.5",
       "port": 443,
       "isp": "ALL",
       "source": "OfficialCIDR",
-      "colo": "SEA",
-      "latencyMs": 43,
+      "colo": "IAD",
+      "latencyMs": 64,
       "lossRate": 0,
       "speedMbps": 76.29
     },
     {
-      "ip": "104.18.46.135",
+      "ip": "104.19.83.4",
       "port": 443,
       "isp": "ALL",
       "source": "OfficialCIDR",
-      "colo": "SEA",
-      "latencyMs": 43,
+      "colo": "IAD",
+      "latencyMs": 64,
       "lossRate": 0,
       "speedMbps": 76.29
     },
     {
-      "ip": "104.19.228.132",
+      "ip": "104.19.48.1",
       "port": 443,
       "isp": "ALL",
       "source": "OfficialCIDR",
-      "colo": "SEA",
-      "latencyMs": 43,
+      "colo": "IAD",
+      "latencyMs": 66,
       "lossRate": 0,
       "speedMbps": 76.29
     },
     {
-      "ip": "104.21.97.143",
+      "ip": "104.19.26.105",
       "port": 443,
       "isp": "ALL",
       "source": "OfficialCIDR",
-      "colo": "SEA",
-      "latencyMs": 43,
+      "colo": "IAD",
+      "latencyMs": 67,
       "lossRate": 0,
       "speedMbps": 76.29
     },
     {
-      "ip": "104.17.232.236",
+      "ip": "104.18.207.210",
       "port": 443,
       "isp": "ALL",
       "source": "OfficialCIDR",
-      "colo": "SEA",
-      "latencyMs": 44,
+      "colo": "IAD",
+      "latencyMs": 68,
       "lossRate": 0,
       "speedMbps": 76.29
     },
     {
-      "ip": "104.19.118.212",
+      "ip": "104.19.25.235",
       "port": 443,
       "isp": "ALL",
       "source": "OfficialCIDR",
-      "colo": "SEA",
-      "latencyMs": 44,
+      "colo": "IAD",
+      "latencyMs": 68,
       "lossRate": 0,
       "speedMbps": 76.29
     },
     {
-      "ip": "104.19.148.49",
+      "ip": "104.16.119.103",
       "port": 443,
       "isp": "ALL",
       "source": "OfficialCIDR",
-      "colo": "SEA",
-      "latencyMs": 44,
+      "colo": "IAD",
+      "latencyMs": 70,
       "lossRate": 0,
       "speedMbps": 76.29
     },
     {
-      "ip": "104.21.90.210",
+      "ip": "104.16.185.146",
+      "port": 443,
+      "isp": "ALL",
+      "source": "OfficialCIDR",
+      "colo": "IAD",
+      "latencyMs": 70,
+      "lossRate": 0,
+      "speedMbps": 76.29
+    },
+    {
+      "ip": "104.19.108.68",
+      "port": 443,
+      "isp": "ALL",
+      "source": "OfficialCIDR",
+      "colo": "IAD",
+      "latencyMs": 70,
+      "lossRate": 0,
+      "speedMbps": 76.29
+    },
+    {
+      "ip": "104.21.45.216",
+      "port": 443,
+      "isp": "ALL",
+      "source": "OfficialCIDR",
+      "colo": "IAD",
+      "latencyMs": 70,
+      "lossRate": 0,
+      "speedMbps": 76.29
+    },
+    {
+      "ip": "172.67.161.104",
       "port": 443,
       "isp": "ALL",
       "source": "Domain:icook.hk",
-      "colo": "SEA",
-      "latencyMs": 45,
+      "colo": "IAD",
+      "latencyMs": 71,
       "lossRate": 0,
       "speedMbps": 76.29
     },
     {
-      "ip": "104.16.167.65",
+      "ip": "172.67.187.145",
+      "port": 443,
+      "isp": "ALL",
+      "source": "Domain:cf.0sm.com",
+      "colo": "IAD",
+      "latencyMs": 71,
+      "lossRate": 0,
+      "speedMbps": 76.29
+    },
+    {
+      "ip": "104.21.80.180",
+      "port": 443,
+      "isp": "ALL",
+      "source": "Domain:cf.877771.xyz",
+      "colo": "IAD",
+      "latencyMs": 71,
+      "lossRate": 0,
+      "speedMbps": 76.29
+    },
+    {
+      "ip": "104.18.19.142",
       "port": 443,
       "isp": "ALL",
       "source": "OfficialCIDR",
-      "colo": "SEA",
-      "latencyMs": 45,
+      "colo": "IAD",
+      "latencyMs": 71,
       "lossRate": 0,
       "speedMbps": 76.29
     },
     {
-      "ip": "104.16.72.27",
-      "port": 443,
-      "isp": "ALL",
-      "source": "OfficialCIDR",
-      "colo": "SEA",
-      "latencyMs": 45,
-      "lossRate": 0,
-      "speedMbps": 76.29
-    },
-    {
-      "ip": "104.18.6.115",
-      "port": 443,
-      "isp": "ALL",
-      "source": "OfficialCIDR",
-      "colo": "SEA",
-      "latencyMs": 45,
-      "lossRate": 0,
-      "speedMbps": 76.29
-    },
-    {
-      "ip": "104.18.106.101",
-      "port": 443,
-      "isp": "ALL",
-      "source": "OfficialCIDR",
-      "colo": "SEA",
-      "latencyMs": 45,
-      "lossRate": 0,
-      "speedMbps": 76.29
-    },
-    {
-      "ip": "104.18.39.197",
-      "port": 443,
-      "isp": "ALL",
-      "source": "OfficialCIDR",
-      "colo": "SEA",
-      "latencyMs": 45,
-      "lossRate": 0,
-      "speedMbps": 76.29
-    },
-    {
-      "ip": "104.16.152.171",
+      "ip": "172.66.0.4",
       "port": 443,
       "isp": "CT",
-      "source": "HostMonit",
-      "colo": "SEA",
-      "latencyMs": 46,
+      "source": "Domain:ct.090227.xyz",
+      "colo": "IAD",
+      "latencyMs": 73,
+      "lossRate": 0,
+      "speedMbps": 76.29
+    },
+    {
+      "ip": "104.21.87.80",
+      "port": 443,
+      "isp": "CM",
+      "source": "Domain:cmcc.090227.xyz",
+      "colo": "IAD",
+      "latencyMs": 73,
+      "lossRate": 0,
+      "speedMbps": 76.29
+    },
+    {
+      "ip": "104.18.178.96",
+      "port": 443,
+      "isp": "ALL",
+      "source": "OfficialCIDR",
+      "colo": "IAD",
+      "latencyMs": 75,
+      "lossRate": 0,
+      "speedMbps": 76.29
+    },
+    {
+      "ip": "104.18.173.144",
+      "port": 443,
+      "isp": "ALL",
+      "source": "OfficialCIDR",
+      "colo": "IAD",
+      "latencyMs": 76,
       "lossRate": 0,
       "speedMbps": 76.29
     }
